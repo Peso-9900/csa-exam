@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>النتائج</title>
+<style>
+:root{--ink:#14161a;--gold:#ffcf1a;--line:#e6e8ec;--muted:#6b7280;--bg:#f5f6f8;--ok:#0f9d58;--bad:#d93025}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:var(--ink);color:#fff;padding:18px 0}
+.wrap{max-width:820px;margin:0 auto;padding:0 14px}
+header .brand{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#c8ccd4}
+header h1{margin:4px 0 0;font-size:20px}
+header h1 b{color:var(--gold)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.name{font-size:17px;font-weight:700}
+.score{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.score small{font-size:13px;color:var(--muted);font-weight:600}
+.chip{display:inline-block;background:#f1f3f6;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;color:#3b424d;margin:2px 4px 2px 0}
+.chip.gold{background:#fff8dc;border-color:#f4dc8a;color:#6b5300;font-weight:700}
+.q{border-top:1px solid #eef0f3;padding:9px 0;font-size:14px}
+.q .stem{font-weight:600;margin-bottom:3px}
+.q .a{color:#4b5563}
+.q .a b{color:#111}
+.ok{color:var(--ok);font-weight:700}
+.bad{color:var(--bad);font-weight:700}
+details summary{cursor:pointer;font-weight:700;font-size:14px;color:#374151;padding:6px 0}
+.empty{color:var(--muted);font-size:14px}
+.btn{padding:11px 16px;border-radius:11px;border:none;background:var(--ink);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">Cross Sectional Anatomy · Head &amp; Brain CT</div>
+  <h1>لوحة <b>النتائج</b></h1>
+</div></header>
+
+<div class="wrap">
+  <div id="gate" class="card">
+    <div class="row"><span class="name">محتاج كود الدخول</span></div>
+    <p class="empty">افتح الصفحة من اللينك الخاص اللي فيه الكود.</p>
+  </div>
+  <div id="list"></div>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var CFG=window.EXAM_CONFIG||{}, QS=[];
+  var secret=new URLSearchParams(location.search).get('k')||'';
+  var $=function(id){return document.getElementById(id)};
+  if(!secret){return}
+  $('gate').classList.add('hide');
+  Promise.all([
+    fetch('questions.json').then(function(r){return r.json()}),
+    fetch(CFG.url.replace(/\/$/,'')+'/rest/v1/rpc/taqi_results',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':CFG.key,'Authorization':'Bearer '+CFG.key},
+      body:JSON.stringify({p_secret:secret})
+    }).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
+  ]).then(function(res){
+    QS=res[0]; render(res[1]||[]);
+  }).catch(function(e){
+    $('list').innerHTML='<div class="card"><span class="bad">مش قادر أجيب النتائج.</span> <span class="empty">'+e.message+'</span></div>';
+  });
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  function render(rows){
+    if(!rows.length){$('list').innerHTML='<div class="card empty">مفيش تسليمات لسه.</div>';return}
+    rows.sort(function(a,b){return new Date(a.created_at)-new Date(b.created_at)});
+    $('list').innerHTML=rows.map(function(r,i){
+      var pct=Math.round(100*r.score/(r.total||100));
+      var mins=Math.round((r.duration_sec||0)/60);
+      var det=(r.detail||[]).slice().sort(function(a,b){return a.n-b.n});
+      var okc=det.filter(function(d){return d.ok}).length;
+      var lines=det.map(function(d){
+        var q=QS[d.n-1]||{};
+        var hers='—', right='';
+        if(q.sec==='short'){
+          hers=esc((r.answers&&r.answers[d.n])||'');
+          right=esc(q.a||'');
+        }else{
+          var idx=(r.answers&&r.answers[d.n]);
+          hers=(idx===undefined||idx===null)?'—':String.fromCharCode(65+ +idx)+') '+esc(q.o?q.o[idx]:'');
+          right=String.fromCharCode(65+q.a)+') '+esc(q.o?q.o[q.a]:'');
+        }
+        return '<div class="q"><div class="stem">'+d.n+'. '+esc(q.q||'')+' <span class="'+(d.ok?'ok':'bad')+'">'+(d.got)+'/'+d.mk+'</span></div>'+
+               '<div class="a">إجابتها: <b>'+hers+'</b></div>'+
+               (d.ok?'':'<div class="a">الصح: <b>'+right+'</b></div>')+
+               '</div>';
+      }).join('');
+      return '<div class="card">'+
+        '<div class="row"><div><div class="name">'+esc(r.name)+'</div>'+
+        '<div><span class="chip">'+new Date(r.created_at).toLocaleString('ar-EG')+'</span>'+
+        '<span class="chip">الوقت: '+mins+' دقيقة</span>'+
+        '<span class="chip">صح: '+okc+' من '+det.length+'</span></div></div>'+
+        '<div class="score">'+r.score+'<small> / '+(r.total||100)+'</small><div style="text-align:left"><span class="chip gold">'+pct+'%</span></div></div></div>'+
+        '<details><summary>تفاصيل كل سؤال</summary>'+lines+'</details>'+
+        '</div>';
+    }).join('');
+  }
+})();
+</script>
+</body>
+</html>

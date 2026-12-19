@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Cross Sectional Anatomy — Head &amp; Brain CT</title>
+<style>
+:root{
+  --ink:#14161a; --ink2:#2a2f37; --gold:#ffcf1a; --gold-d:#e0b000;
+  --paper:#ffffff; --line:#e6e8ec; --muted:#6b7280; --bg:#f5f6f8;
+  --ok:#0f9d58; --bad:#d93025;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:92px}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header.top{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;padding:10px 0 9px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:#c8ccd4}
+.brand b{color:var(--gold);font-weight:700}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;background:#23272e;border:1px solid #333941;padding:5px 11px;border-radius:999px;min-width:88px;text-align:center}
+.timer.warn{background:#5a1710;border-color:#8a2318;color:#ffd9d3}
+.bar{height:5px;background:#2b3038}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s ease}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:16px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+h1{font-size:21px;line-height:1.3;margin:0 0 6px}
+h2{font-size:17px;margin:0 0 10px}
+p.lead{color:var(--muted);margin:0 0 18px;font-size:14.5px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.chip{background:#f1f3f6;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--ink2)}
+.chip.gold{background:#fff8dc;border-color:#f4dc8a;color:#6b5300;font-weight:600}
+label.fld{display:block;font-size:13.5px;font-weight:600;margin:18px 0 6px}
+input[type=text]{width:100%;padding:13px 14px;border:1.5px solid #d5d9e0;border-radius:12px;font-size:16px;font-family:inherit;background:#fff}
+input[type=text]:focus{outline:none;border-color:var(--gold-d);box-shadow:0 0 0 3px rgba(255,207,26,.28)}
+button{font-family:inherit;cursor:pointer}
+.btn{display:block;width:100%;padding:15px;border-radius:13px;border:none;background:var(--ink);color:#fff;font-size:16px;font-weight:700;margin-top:16px}
+.btn.gold{background:var(--gold);color:#1b1c14}
+.btn:disabled{opacity:.45}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid #d5d9e0}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.qnum{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.tag{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:6px;background:#eef1f5;color:#475061}
+.stem{font-size:16.5px;font-weight:600;margin:0 0 14px;line-height:1.5}
+figure{margin:0 0 14px;text-align:center}
+figure img{max-width:100%;max-height:52vh;border-radius:10px;border:1px solid var(--line);background:#0b0b0b}
+.opts{display:grid;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;border:1.5px solid #e2e5ea;border-radius:12px;background:#fff;font-size:15.5px;line-height:1.45;transition:border-color .12s,background .12s}
+.opt .k{flex:0 0 26px;height:26px;border-radius:7px;background:#f1f3f6;color:#3d4653;font-weight:700;font-size:13.5px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt.on{border-color:var(--gold-d);background:#fffdf0}
+.opt.on .k{background:var(--gold);color:#1b1c14}
+textarea{width:100%;min-height:150px;padding:13px;border:1.5px solid #d5d9e0;border-radius:12px;font-size:15.5px;font-family:inherit;line-height:1.6;resize:vertical}
+textarea:focus{outline:none;border-color:var(--gold-d);box-shadow:0 0 0 3px rgba(255,207,26,.28)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:40}
+.nav .wrap{display:flex;gap:9px;align-items:center}
+.nav .btn{margin:0;padding:13px 10px;font-size:15px}
+.nav .btn.small{flex:0 0 auto;width:auto;padding:13px 15px}
+.nav .btn.grow{flex:1}
+.grid{position:fixed;inset:0;background:rgba(12,14,18,.55);z-index:60;display:none;padding:18px}
+.grid.open{display:block}
+.grid .panel{background:#fff;border-radius:16px;padding:16px;max-width:520px;margin:40px auto;max-height:76vh;overflow:auto}
+.gnums{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:7px;margin-top:12px}
+.gnum{padding:10px 0;border-radius:9px;border:1.5px solid #e2e5ea;background:#fff;font-weight:600;font-size:14px}
+.gnum.done{background:#eef7ee;border-color:#b7dcb7}
+.gnum.cur{background:var(--gold);border-color:var(--gold-d)}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin-top:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-left:5px;vertical-align:-1px}
+.big{font-size:44px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.big small{font-size:17px;font-weight:600;color:var(--muted)}
+.hint{font-size:13px;color:var(--muted);margin-top:10px}
+.err{background:#fdecea;border:1px solid #f5c6c0;color:#8c1d13;padding:10px 12px;border-radius:10px;font-size:13.5px;margin-top:12px}
+.okbox{background:#eef7ee;border:1px solid #bfe0bf;color:#1b5e20;padding:10px 12px;border-radius:10px;font-size:13.5px;margin-top:12px}
+.spin{display:inline-block;width:16px;height:16px;border:2.5px solid #fff;border-top-color:transparent;border-radius:50%;animation:s .7s linear infinite;vertical-align:-3px;margin-left:7px}
+@keyframes s{to{transform:rotate(360deg)}}
+.hide{display:none!important}
+@media print{.nav,header.top{display:none}}
+</style>
+</head>
+<body>
+
+<header class="top" id="topbar" style="display:none">
+  <div class="wrap">
+    <div class="brand"><b>Cross Sectional Anatomy</b> · Head &amp; Brain CT</div>
+    <div class="timer" id="timer">90:00</div>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+</header>
+
+<!-- START -->
+<section id="start">
+  <div class="wrap">
+    <div class="card" style="margin-top:26px">
+      <h1>Cross Sectional Anatomy — Head &amp; Brain CT</h1>
+      <p class="lead">Comprehensive examination · Head lecture &amp; Brain CT lecture</p>
+      <div class="meta">
+        <span class="chip">56 سؤال</span>
+        <span class="chip">100 درجة</span>
+        <span class="chip">90 دقيقة</span>
+        <span class="chip gold">MCQ + صور + أسئلة مقالية</span>
+      </div>
+      <label class="fld" for="name">الاسم</label>
+      <input type="text" id="name" placeholder="اكتبي اسمك بالكامل" autocomplete="off" autocapitalize="words">
+      <div class="hint">الامتحان بيبدأ أول ما تدوسي على الزرار، والوقت بيمشي لوحده. مش هينفع تفتحي الصفحة تاني بعد التسليم، فخدي وقتك في الإجابات قبل ما تسلّمي.</div>
+      <div class="err hide" id="startErr">اكتبي اسمك الأول.</div>
+      <button class="btn gold" id="startBtn">ابدأي الامتحان</button>
+    </div>
+    <div class="card">
+      <h2>تعليمات سريعة</h2>
+      <p style="font-size:14.5px;color:#3b424d;margin:0">
+        · كل سؤال في صفحة، وتقدري تروحي وتيجي بينهم بالأسهم أو من شبكة الأسئلة.<br>
+        · الأسئلة الاختيارية والصور عليهم درجة ودرجتين، والأسئلة المقالية 5 درجات لكل سؤال.<br>
+        · في آخر الامتحان دوسي «إنهاء الامتحان» عشان تظهرلك الدرجة.<br>
+        · لو الوقت خلص، الامتحان بيتسلّم لوحده بالإجابات اللي كتبتيها.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- EXAM -->
+<section id="exam" class="hide">
+  <div class="wrap">
+    <div class="card" id="qcard">
+      <div class="qhead">
+        <span class="qnum" id="qnum">سؤال ١ من ٥٦</span>
+        <span class="tag" id="qtag">MCQ · درجة</span>
+      </div>
+      <p class="stem" id="stem"></p>
+      <figure id="fig" class="hide"><img id="img" alt=""></figure>
+      <div class="opts" id="opts"></div>
+      <div id="shortWrap" class="hide">
+        <textarea id="short" placeholder="اكتبي إجابتك هنا…" spellcheck="false"></textarea>
+        <div class="hint">اكتبي النقاط الأساسية بإيجاز — التصحيح على العناصر المطلوبة في السؤال.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONE -->
+<section id="done" class="hide">
+  <div class="wrap">
+    <div class="card" style="margin-top:26px;text-align:center">
+      <div style="font-size:34px;line-height:1">✅</div>
+      <h1 style="margin-top:8px">تم تسليم الامتحان</h1>
+      <p class="lead" id="doneName"></p>
+      <div class="big" id="scoreBig">—<small> / 100</small></div>
+      <div class="meta" style="justify-content:center">
+        <span class="chip gold" id="pctChip">—%</span>
+        <span class="chip" id="timeChip">—</span>
+      </div>
+      <div id="saveState" class="hint"></div>
+    </div>
+    <div class="card">
+      <h2>تفاصيل الدرجات</h2>
+      <div id="breakdown" style="font-size:14.5px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GRID -->
+<div class="grid" id="grid">
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="margin:0">كل الأسئلة</h2>
+      <button class="btn ghost" style="width:auto;margin:0;padding:8px 14px" id="gridClose">إغلاق</button>
+    </div>
+    <div class="gnums" id="gnums"></div>
+    <div class="legend">
+      <span><i style="background:#eef7ee;border:1px solid #b7dcb7"></i>تمت الإجابة</span>
+      <span><i style="background:var(--gold)"></i>السؤال الحالي</span>
+      <span><i style="background:#fff;border:1px solid #e2e5ea"></i>لسه</span>
+    </div>
+  </div>
+</div>
+
+<nav class="nav hide" id="nav">
+  <div class="wrap">
+    <button class="btn small ghost" id="prevBtn">‹ السابق</button>
+    <button class="btn small ghost" id="gridBtn">الأسئلة</button>
+    <button class="btn grow gold" id="nextBtn">التالي ›</button>
+  </nav>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var CFG = window.EXAM_CONFIG || {};
+  var TOTAL_SEC = 90*60;
+  var QS=[], ans={}, cur=0, endsAt=0, tick=null, startedAt=0, submitted=false;
+  var $=function(id){return document.getElementById(id)};
+  var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n){return String(n).replace(/\d/g,function(d){return AR[+d]})}
+  function show(id){['start','exam','done'].forEach(function(s){$(s).classList.toggle('hide',s!==id)});}
+
+  fetch('questions.json').then(function(r){return r.json()}).then(function(d){QS=d;prep()});
+
+  function prep(){
+    var saved=null;
+    try{saved=JSON.parse(localStorage.getItem('csa_progress')||'null')}catch(e){}
+    if(saved && saved.ans && saved.endsAt && saved.endsAt>Date.now() && saved.name){
+      ans=saved.ans; startedAt=saved.startedAt||Date.now(); endsAt=saved.endsAt; cur=saved.cur||0;
+      $('name').value=saved.name; begin(saved.name);
+    }
+  }
+
+  $('startBtn').onclick=function(){
+    var n=$('name').value.trim();
+    if(n.length<2){$('startErr').classList.remove('hide');$('name').focus();return}
+    $('startErr').classList.add('hide');
+    startedAt=Date.now(); endsAt=startedAt+TOTAL_SEC*1000; ans={}; cur=0;
+    save(); begin(n);
+  };
+  $('name').addEventListener('keydown',function(e){if(e.key==='Enter')$('startBtn').click()});
+
+  function begin(n){
+    $('topbar').style.display='block'; $('nav').classList.remove('hide'); show('exam');
+    render(); startTimer();
+  }
+
+  function save(){
+    try{localStorage.setItem('csa_progress',JSON.stringify({name:$('name').value.trim(),ans:ans,startedAt:startedAt,endsAt:endsAt,cur:cur}))}catch(e){}
+  }
+
+  function startTimer(){
+    clearInterval(tick);
+    function paint(){
+      var left=Math.max(0,Math.round((endsAt-Date.now())/1000));
+      var m=Math.floor(left/60), s=left%60;
+      $('timer').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+      $('timer').classList.toggle('warn',left<=300);
+      if(left<=0){clearInterval(tick);finish(true)}
+    }
+    paint(); tick=setInterval(paint,1000);
+  }
+
+  function render(){
+    var q=QS[cur]; if(!q)return;
+    $('qnum').textContent='سؤال '+ar(cur+1)+' من '+ar(QS.length);
+    var names={mcq:'اختيار من متعدد',img:'صورة',short:'سؤال مقالي'};
+    $('qtag').textContent=names[q.sec]+' · '+ar(q.mk)+(q.mk===1?' درجة':' درجات');
+    $('stem').textContent=q.q;
+    if(q.img){$('fig').classList.remove('hide');$('img').src=q.img;$('img').alt=''}
+    else{$('fig').classList.add('hide');$('img').removeAttribute('src')}
+    if(q.sec==='short'){
+      $('opts').classList.add('hide'); $('shortWrap').classList.remove('hide');
+      $('short').value=ans[q.n]||'';
+    }else{
+      $('shortWrap').classList.add('hide'); $('opts').classList.remove('hide');
+      var L=['A','B','C','D'], h='';
+      q.o.forEach(function(t,i){
+        h+='<button class="opt'+(ans[q.n]===i?' on':'')+'" data-i="'+i+'"><span class="k">'+L[i]+'</span><span>'+esc(t)+'</span></button>';
+      });
+      $('opts').innerHTML=h;
+      Array.prototype.forEach.call($('opts').querySelectorAll('.opt'),function(b){
+        b.onclick=function(){
+          ans[q.n]=+b.dataset.i; save(); render(); setTimeout(function(){ if(cur<QS.length-1){cur++;save();render()} },160);
+        };
+      });
+    }
+    $('prevBtn').disabled=cur===0;
+    $('nextBtn').textContent = cur===QS.length-1 ? 'إنهاء الامتحان' : 'التالي ›';
+    $('nextBtn').classList.toggle('gold', cur===QS.length-1);
+    $('bar').style.width=Math.round(((cur+1)/QS.length)*100)+'%';
+    window.scrollTo(0,0);
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  $('short').addEventListener('input',function(){
+    var q=QS[cur]; ans[q.n]=this.value; save();
+  });
+  $('prevBtn').onclick=function(){if(cur>0){cur--;save();render()}};
+  $('nextBtn').onclick=function(){
+    if(cur<QS.length-1){cur++;save();render()}
+    else{
+      var left=QS.length-Object.keys(ans).filter(function(k){return String(ans[k]).trim()!==''}).length;
+      if(left>0 && !confirm('فيه '+left+' سؤال لسه من غير إجابة. متأكدة إنك عايزة تسلّمي؟'))return;
+      finish(false);
+    }
+  };
+  $('gridBtn').onclick=function(){buildGrid();$('grid').classList.add('open')};
+  $('gridClose').onclick=function(){$('grid').classList.remove('open')};
+  function buildGrid(){
+    var h='';
+    for(var i=0;i<QS.length;i++){
+      var q=QS[i], done=ans[q.n]!==undefined && String(ans[q.n]).trim()!=='';
+      h+='<button class="gnum'+(done?' done':'')+(i===cur?' cur':'')+'" data-i="'+i+'">'+ar(i+1)+'</button>';
+    }
+    $('gnums').innerHTML=h;
+    Array.prototype.forEach.call($('gnums').querySelectorAll('.gnum'),function(b){
+      b.onclick=function(){cur=+b.dataset.i;save();render();$('grid').classList.remove('open')};
+    });
+  }
+
+  function grade(){
+    var score=0, detail=[];
+    QS.forEach(function(q){
+      var a=ans[q.n], got=0, ok=false;
+      if(q.sec==='short'){
+        var txt=String(a||'').toLowerCase();
+        var hit=(q.keys||[]).filter(function(g){return g.some(function(k){return txt.indexOf(k)>-1})}).length;
+        var tot=(q.keys||[]).length||5;
+        got=Math.round(q.mk*hit/tot); ok=hit===tot;
+      }else{
+        ok=(a===q.a); got=ok?q.mk:0;
+      }
+      score+=got; detail.push({n:q.n,got:got,mk:q.mk,ok:ok});
+    });
+    return {score:score,detail:detail};
+  }
+
+  function finish(auto){
+    if(submitted)return; submitted=true;
+    clearInterval(tick);
+    var g=grade(), dur=Math.max(1,Math.round((Date.now()-startedAt)/1000));
+    var name=$('name').value.trim();
+    show('done'); $('topbar').style.display='none'; $('nav').classList.add('hide');
+    $('doneName').textContent=name;
+    $('scoreBig').innerHTML=g.score+'<small> / 100</small>';
+    var pct=Math.round(g.score);
+    $('pctChip').textContent=pct+'%';
+    $('timeChip').textContent='الوقت: '+Math.round(dur/60)+' دقيقة';
+    var secs=[['A','اختيار من متعدد',36],['B','صور',24],['C','مقالي',40]];
+    var by={A:[0,0],B:[0,0],C:[0,0]};
+    g.detail.forEach(function(d){
+      var q=QS[d.n-1]; by[q.sl][0]+=d.got; by[q.sl][1]+=d.mk;
+    });
+    $('breakdown').innerHTML=secs.map(function(s){
+      return '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eef0f3"><span>'+s[1]+'</span><b>'+by[s[0]][0]+' / '+by[s[0]][1]+'</b></div>';
+    }).join('');
+    try{localStorage.removeItem('csa_progress')}catch(e){}
+    submit(name,g,dur);
+  }
+
+  function submit(name,g,dur){
+    if(!CFG.url || !CFG.key){$('saveState').textContent='الدرجة ظاهرة فوق، بس الحفظ مش متظبط.';return}
+    $('saveState').innerHTML='جاري حفظ النتيجة…<span class="spin"></span>';
+    var payload={p_name:name,p_score:g.score,p_total:100,p_duration:dur,p_detail:g.detail,p_answers:ans};
+    fetch(CFG.url.replace(/\/$/,'')+'/rest/v1/rpc/taqi_submit',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':CFG.key,'Authorization':'Bearer '+CFG.key},
+      body:JSON.stringify(payload)
+    }).then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.text() })
+      .then(function(){
+        $('saveState').innerHTML='<span class="okbox">تم حفظ نتيجتك.</span>';
+      })
+      .catch(function(e){
+        $('saveState').innerHTML='<div class="err">النتيجة ظاهرة فوق، بس مقدرناش نحفظها. جرّبي تعملي refresh للصفحة بعد شوية.</div>';
+        try{localStorage.setItem('csa_pending',JSON.stringify(payload))}catch(_){}
+      });
+  }
+
+  window.addEventListener('beforeunload',function(e){
+    if(!submitted && endsAt && Date.now()<endsAt && Object.keys(ans).length){ e.preventDefault(); e.returnValue=''; }
+  });
+})();
+</script>
+</body>
+</html>
